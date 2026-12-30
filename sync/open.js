@@ -132,6 +132,20 @@ function linkAttachments(srcFile, linkDir) {
   }
 }
 
+// iCloud "Optimize Mac Storage" evicts files to dataless placeholders, and Obsidian
+// then shows an empty tab. Reading the file makes macOS download it and blocks until
+// it is local, so Obsidian receives a real file.
+function materialize(file) {
+  const started = Date.now();
+  try {
+    fs.readFileSync(file);
+  } catch (err) {
+    return warn(`[warn] could not download ${file}: ${err.message}`);
+  }
+  const took = Date.now() - started;
+  if (took > 300) log(`[download] ${file} (${took} ms)`);
+}
+
 // Pick a unique symlink name (like the original: name_<rand>.ext).
 function uniqueLink(linkpath) {
   while (lexists(linkpath)) {
@@ -159,6 +173,7 @@ async function openOne(file, ctx) {
   if (!file.endsWith(".md")) return warn(`[skip] only .md files are allowed: ${file}`);
 
   const abspath = fs.realpathSync(file);
+  materialize(abspath);
 
   // 1) file already inside some vault — open it in place
   for (const v of ctx.vaults) {
