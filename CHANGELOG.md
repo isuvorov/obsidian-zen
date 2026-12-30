@@ -1,3 +1,10 @@
+## [0.6.1](https://github.com/isuvorov/obsidian-zen/compare/0.6.0...0.6.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **sync:** download iCloud files before opening them ([839a86b](https://github.com/isuvorov/obsidian-zen/commit/839a86be02a3964386a7695abee47e73c94193c4))
+
 # [0.6.0](https://github.com/isuvorov/obsidian-zen/compare/0.5.0...0.6.0) (2026-10-09)
 
 
